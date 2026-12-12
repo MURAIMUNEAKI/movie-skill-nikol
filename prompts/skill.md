@@ -4,10 +4,10 @@
 
 一度入れておくと、次からは「この記事を縦ショートにして」と短く頼むだけで、Claude Code がこの手順で作ります。
 
-## プロンプト（```の中をそのまま貼る）
+## Claude Code 用（```の中をそのまま貼る）
 
 ```text
-あなたは私のPCで作業するAIアシスタントです。次の GitHub リポジトリを、Claude Code のスキル「jp_short_video_maker」として入れてください。コマンドはあなたが実行してください。
+あなたは私のPCで作業する Claude Code です。次の GitHub リポジトリを、Claude Code のスキル「jp_short_video_maker」として入れてください。コマンドはあなたが実行してください。
 
 リポジトリ: https://github.com/MURAIMUNEAKI/movie-skill-nikol
 
