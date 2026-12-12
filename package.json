@@ -1,0 +1,25 @@
+{
+  "name": "movie-skill-nikol",
+  "version": "1.0.0",
+  "scripts": {
+    "ouendan": "node scripts/package.mjs work --recipe ouendan --out work/納品"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "SEE LICENSE IN README.md",
+  "description": "日本語の解説・案内動画を Remotion で作る Claude Code スキル（応援団動画レシピ・案内役キャラ口パク付き）",
+  "type": "module",
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "msedge-tts": "2.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

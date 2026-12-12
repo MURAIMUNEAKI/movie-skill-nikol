@@ -1,0 +1,34 @@
+{
+  "name": "ouendan",
+  "title": "応援団動画（入会案内の横長＋ショート＋サムネ一式）",
+  "folderSuffix": "応援団動画",
+  "presenter": "suit-woman",
+  "wide": "wide.json",
+  "short": "short.json",
+  "youtube": "youtube.md",
+  "verticalThumb": {"shot": "h5", "visualFrom": "s9", "sameColor": true},
+  "chapters": [
+    {"shot": "s1", "label": "日本DX地域創生応援団とは"},
+    {"shot": "s3", "label": "選べる3つの会員"},
+    {"shot": "s4", "label": "自治体パートナー"},
+    {"shot": "s5", "label": "法人会員"},
+    {"shot": "s6", "label": "個人会員と官民連携"},
+    {"shot": "s8", "label": "入会は3ステップ"},
+    {"shot": "s9", "label": "あなたも仲間に"}
+  ],
+  "deliver": {
+    "wide/out/video.mp4": "入会案内動画_1920x1080.mp4",
+    "wide/out/thumbnail.png": "サムネイル_1280x720.png",
+    "wide/out/captions.srt": "字幕_横長.srt",
+    "wide/out/youtube.md": "YouTube投稿文.md",
+    "wide/out/script.md": "台本_横長.md",
+    "wide/out/sources.md": "出典.md",
+    "short/out/video.mp4": "ショート_1080x1920.mp4",
+    "short/out/cover.png": "ショート表紙_1080x1920.png",
+    "short/out/thumbnail-vertical.png": "縦サムネイル_1080x1920.png",
+    "short/out/thumbnail-vertical.jpg": "縦サムネイル_1080x1920.jpg",
+    "short/out/captions.srt": "字幕_ショート.srt",
+    "short/out/publish.md": "ショート投稿文.md",
+    "short/out/script.md": "台本_ショート.md"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "title": "あなたも入ろう！日本DX地域創生応援団 入会案内",
+  "series": "日本DX地域創生応援団",
+  "format": "wide",
+  "theme": "sky",
+  "voice": {
+    "provider": "edge",
+    "name": "ja-JP-NanamiNeural",
+    "rate": "+8%"
+  },
+  "yomi": {
+    "源内AI": "げんないエーアイ",
+    "AI": "エーアイ",
+    "DX": "ディーエックス",
+    "LINE": "ライン",
+    "1口": "ひとくち",
+    "OK": "オーケー"
+  },
+  "bgm": null,
+  "shots": [
+    {
+      "id": "s1",
+      "type": "title",
+      "narration": "日本の行政DX、一緒に動かしませんか？",
+      "visual": {
+        "kicker": "仲間 募集中",
+        "heading": "日本の行政DXを\n一緒に動かそう",
+        "sub": "日本DX地域創生応援団",
+        "art": "team"
+      },
+      "cover": true
+    },
+    {
+      "id": "s2",
+      "type": "number",
+      "narration": "日本DX地域創生応援団には、962の自治体、104社、そして1万7450人が集まっています。",
+      "captions": [
+        "日本DX地域創生応援団には",
+        "962の自治体、104社",
+        "そして1万7450人が集まっています"
+      ],
+      "visual": {
+        "heading": "行政DXをリードするチーム",
+        "value": "17450",
+        "unit": "人",
+        "label": "962自治体・104社が参加",
+        "note": "出典：日本DX地域創生応援団 入会ページ",
+        "art": "crowd"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "points",
+      "narration": "会員は3種類。自治体パートナーと個人会員は、年会費無料。法人会員は、1口10万円です。",
+      "visual": {
+        "heading": "選べる3つの会員",
+        "items": [
+          "自治体パートナー｜無料",
+          "法人会員｜1口10万円",
+          "個人会員｜無料"
+        ],
+        "art": "trio"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "points",
+      "narration": "自治体職員なら、ヤマトくんや源内AI会員版など、会員専用AIが無料で使えます。会員企業へのデジタル化の相談や、マッチングもいつでもOK。",
+      "captions": [
+        "自治体職員なら",
+        "ヤマトくんや源内AI会員版など",
+        "会員専用AIが無料で使えます",
+        "会員企業へのデジタル化の相談や",
+        "マッチングもいつでもOK"
+      ],
+      "visual": {
+        "heading": "自治体パートナー",
+        "items": [
+          "会員専用AIが無料",
+          "企業へいつでも相談",
+          "企業とマッチング"
+        ],
+        "art": "cityhall"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "points",
+      "narration": "法人会員は、紹介ページの開設、LINEやメールマガジンでの発信、セミナーでの登壇ができ、会員同士のビジネス連携も広がります。",
+      "captions": [
+        "法人会員は、紹介ページの開設",
+        "LINEやメールマガジンでの発信",
+        "セミナーでの登壇ができ",
+        "会員同士のビジネス連携も広がります"
+      ],
+      "visual": {
+        "heading": "法人会員",
+        "items": [
+          "紹介ページを開設",
+          "LINE・メルマガで発信",
+          "セミナーで登壇"
+        ],
+        "art": "company"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "points",
+      "narration": "個人会員も無料。メールマガジンが届き、オンラインやリアルの交流イベントに参加できます。",
+      "captions": [
+        "個人会員も無料",
+        "メールマガジンが届き",
+        "オンラインやリアルの交流イベントに",
+        "参加できます"
+      ],
+      "visual": {
+        "heading": "個人会員",
+        "items": [
+          "メルマガが届く",
+          "交流イベントに参加",
+          "会員専用AIも利用可"
+        ],
+        "art": "person"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "s7",
+      "type": "title",
+      "narration": "自治体のデジタル化の取り組みを、会員企業が官民連携で全力サポート。それが応援団の強みです。",
+      "captions": [
+        "自治体のデジタル化の取り組みを",
+        "会員企業が官民連携で全力サポート",
+        "それが応援団の強みです"
+      ],
+      "visual": {
+        "kicker": "応援団の強み",
+        "heading": "自治体の挑戦を\n企業が全力サポート",
+        "art": "puzzle"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "s8",
+      "type": "steps",
+      "narration": "入会はかんたん。会員タイプを選び、会員規則とプライバシーポリシーを確認して、入会申込フォームから申し込むだけ。",
+      "captions": [
+        "入会はかんたん",
+        "会員タイプを選び",
+        "会員規則とプライバシーポリシーを確認して",
+        "入会申込フォームから申し込むだけ"
+      ],
+      "visual": {
+        "heading": "入会は3ステップ",
+        "items": [
+          "会員タイプを選ぶ",
+          "規則と方針を確認",
+          "フォームで申込"
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "type": "ending",
+      "narration": "どの会員にも応援団の通信が届きます。あなたも仲間になって、日本の行政DXを一緒に進めましょう。概要欄のリンクから、今すぐどうぞ。",
+      "captions": [
+        "どの会員にも応援団の通信が届きます",
+        "あなたも仲間になって",
+        "日本の行政DXを一緒に進めましょう",
+        "概要欄のリンクから、今すぐどうぞ"
+      ],
+      "visual": {
+        "heading": "あなたも\n仲間になろう",
+        "sub": "digital-supporter.net/join",
+        "cta": "今すぐ入会申込 ▶",
+        "art": "form"
+      },
+      "minSec": 9
+    }
+  ],
+  "sources": [
+    {
+      "title": "入会（会員登録）｜日本DX地域創生応援団",
+      "url": "https://digital-supporter.net/join/",
+      "publisher": "一般社団法人 日本DX地域創生応援団",
+      "date": "2026-12-12確認"
+    }
+  ],
+  "thumbnail": {
+    "layout": "illust",
+    "badge": "会員募集中",
+    "heading": "あなたも\n入ろう！",
+    "hook": "自治体・個人は年会費無料",
+    "points": [
+      "会員専用AI",
+      "官民連携",
+      "交流イベント"
+    ],
+    "art": "team",
+    "presenter": "assets/presenter/pose4.png",
+    "colorful": true
+  },
+  "publish": {
+    "caption": "日本の行政DXをリードする962自治体・104社・1万7450人のチーム「日本DX地域創生応援団」。自治体パートナー・個人会員は年会費無料、会員専用AIや交流イベント、官民マッチングなど、入会のメリットを紹介します。入会はこちら → https://digital-supporter.net/join/",
+    "hashtags": [
+      "行政DX",
+      "自治体DX",
+      "官民連携",
+      "日本DX地域創生応援団",
+      "生成AI"
+    ]
+  },
+  "presenter": {
+    "poses": {
+      "stand": "assets/presenter/pose1.png",
+      "point": "assets/presenter/pose2.png",
+      "file": "assets/presenter/pose3.png",
+      "good": "assets/presenter/pose4.png",
+      "mic": "assets/presenter/pose5.png"
+    },
+    "credit": "提供：ユーザー",
+    "closed": {
+      "stand": "assets/presenter/pose1-closed.png",
+      "point": "assets/presenter/pose2-closed.png",
+      "file": "assets/presenter/pose3-closed.png",
+      "good": "assets/presenter/pose4-closed.png",
+      "mic": "assets/presenter/pose5-closed.png"
+    }
+  },
+  "style": "dopa"
+}

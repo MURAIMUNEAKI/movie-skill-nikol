@@ -1,0 +1,161 @@
+{
+  "title": "自治体職員なら会員専用AIが無料！日本DX地域創生応援団",
+  "series": "日本DX地域創生応援団",
+  "theme": "navy",
+  "style": "dopa",
+  "voice": {
+    "provider": "edge",
+    "name": "ja-JP-NanamiNeural",
+    "rate": "+12%"
+  },
+  "yomi": {
+    "源内AI": "げんないエーアイ",
+    "AI": "エーアイ",
+    "DX": "ディーエックス",
+    "1口": "ひとくち"
+  },
+  "bgm": {
+    "generate": "dopa",
+    "bpm": 120,
+    "volume": 0.35
+  },
+  "sfx": true,
+  "shots": [
+    {
+      "id": "h1",
+      "type": "title",
+      "narration": "自治体職員なら、AIが無料で使えるって知ってた？",
+      "captions": [
+        "自治体職員なら",
+        "AIが[無料]で使えるって",
+        "知ってた？"
+      ],
+      "visual": {
+        "kicker": "知らないと損",
+        "heading": "会員専用AIが\n[無料]",
+        "sub": "自治体職員のみなさんへ"
+      },
+      "cover": true
+    },
+    {
+      "id": "h2",
+      "type": "number",
+      "narration": "日本DX地域創生応援団には、962の自治体が参加しています。",
+      "captions": [
+        "日本DX地域創生応援団には",
+        "[962]の自治体が",
+        "参加しています"
+      ],
+      "visual": {
+        "heading": "参加している自治体",
+        "value": "962",
+        "unit": "自治体",
+        "label": "企業[104社]・[17,450人]",
+        "note": "出典：日本DX地域創生応援団 入会ページ"
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "h3",
+      "type": "points",
+      "narration": "自治体パートナーは年会費無料。ヤマトくんや源内AI会員版が使え、企業にいつでも相談できます。",
+      "captions": [
+        "自治体パートナーは年会費[無料]",
+        "ヤマトくんや",
+        "源内AI会員版が使え",
+        "企業にいつでも相談できます"
+      ],
+      "visual": {
+        "heading": "自治体パートナー",
+        "items": [
+          "年会費[無料]",
+          "会員専用[AI]",
+          "企業に[相談]"
+        ]
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "h4",
+      "type": "compare",
+      "narration": "法人会員は1口10万円で発信や登壇ができ、個人会員は無料でイベントに参加できます。",
+      "captions": [
+        "法人会員は1口10万円で",
+        "発信や登壇ができ",
+        "個人会員は[無料]で",
+        "イベントに参加できます"
+      ],
+      "visual": {
+        "heading": "企業も個人も",
+        "left": {
+          "label": "法人会員",
+          "items": [
+            "PRを発信",
+            "セミナー登壇"
+          ]
+        },
+        "right": {
+          "label": "個人会員",
+          "items": [
+            "[無料]",
+            "イベント参加"
+          ]
+        }
+      },
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "id": "h5",
+      "type": "ending",
+      "narration": "入会は概要欄のリンクから。いっしょに行政DXを進めよう！",
+      "captions": [
+        "入会は概要欄のリンクから",
+        "行政DXを進めよう！"
+      ],
+      "visual": {
+        "heading": "あなたも\n[仲間]に！",
+        "sub": "入会は概要欄から",
+        "cta": "今すぐ入会"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "入会（会員登録）｜日本DX地域創生応援団",
+      "url": "https://digital-supporter.net/join/",
+      "publisher": "一般社団法人 日本DX地域創生応援団",
+      "date": "2026-12-12確認"
+    }
+  ],
+  "publish": {
+    "caption": "自治体職員なら会員専用AIが無料。日本DX地域創生応援団の入会案内です。入会 → https://digital-supporter.net/join/",
+    "hashtags": [
+      "行政DX",
+      "自治体DX",
+      "生成AI"
+    ]
+  },
+  "presenter": {
+    "poses": {
+      "stand": "assets/presenter/pose1.png",
+      "point": "assets/presenter/pose2.png",
+      "file": "assets/presenter/pose3.png",
+      "good": "assets/presenter/pose4.png",
+      "mic": "assets/presenter/pose5.png"
+    },
+    "credit": "提供：ユーザー",
+    "closed": {
+      "stand": "assets/presenter/pose1-closed.png",
+      "point": "assets/presenter/pose2-closed.png",
+      "file": "assets/presenter/pose3-closed.png",
+      "good": "assets/presenter/pose4-closed.png",
+      "mic": "assets/presenter/pose5-closed.png"
+    }
+  }
+}

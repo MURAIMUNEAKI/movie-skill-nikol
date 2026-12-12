@@ -1,0 +1,84 @@
+# movie-skill-nikol
+
+日本語の解説・案内動画を [Remotion](https://www.remotion.dev/) で作る **Claude Code スキル**と、その作例「応援団動画」の一式です。
+
+- 縦ショート（1080×1920）と横長（1920×1080）の両方
+- 9種のカット・6配色・派手モード（dopa）・動くSVGイラスト
+- 右下で動く**案内役キャラクター（口パクつき）**
+- 効果音とBGMをその場で合成（音源のダウンロード不要）
+- 横サムネ・縦サムネ・ショートの表紙・YouTube投稿文（チャプター自動）・字幕SRT
+
+`examples/ouendan/` に完成品が入っています。下の手順で、**同じ動画を自分のPCで作り直せます。**
+
+| 完成品 | ファイル |
+|---|---|
+| 横長の入会案内動画（93.6秒） | `examples/ouendan/入会案内動画_カラフル版_1920x1080.mp4` |
+| ショート（37.0秒・口パク） | `examples/ouendan/ショート_案内役つき_口パク_1080x1920.mp4` |
+| 横サムネ／縦サムネ／ショート表紙 | `examples/ouendan/*.png` |
+| YouTube投稿文・ショート投稿文・字幕 | `examples/ouendan/*.md`, `*.srt` |
+
+## 必要なもの
+
+- **Node.js 20 以上**（Node 22 で確認）
+- Windows / macOS / Linux
+- インターネット（初回の書き出しで Remotion が Chrome Headless Shell 約130MB を自動で取ってきます）
+- **Git LFS**（動画ファイル `*.mp4` は LFS で保存しています。作例の動画を見たいときに必要）
+
+Remotion は `npm ci` で入ります（版は 4.0.549 に固定）。Remotion の GitHub を別に clone する必要はありません。FFmpeg も Remotion 同梱のものを使うので入れなくてかまいません。
+
+## 同じ動画を作る（3ステップ）
+
+```bash
+git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git
+cd movie-skill-nikol
+npm ci
+node scripts/package.mjs work --recipe ouendan --out work/納品
+```
+
+- `work/wide/`（横長）と `work/short/`（ショート）に案件ができ、横長→ショート→横サムネ→縦サムネ→投稿文の順に作ります（数分〜十数分）
+- できあがりは `work/納品/` に入ります。`examples/ouendan/` と見比べてください
+- ナレーションの声・効果音・BGMは録音済みのもの（`templates/recipes/ouendan/audio/`）を使うので、音声合成サービスには何も送りません
+- 文字は同梱の Noto Sans JP で描くので、OS が違っても同じ字形になります
+
+`npm run ouendan` でも同じことができます。
+
+## キャラクターを差し替える（例: 「にこる版」）
+
+1. 白背景に5ポーズを横に並べた立ち絵シートを用意（1 手を組む／2 手で案内／3 資料を抱える／4 グッド／5 マイク）
+2. 切り分け: `python scripts/cut-poses.py <シート画像> assets/presenters/nicoru`
+3. 口パク用の「口を閉じた絵」を作る: `python scripts/close-mouth.py assets/presenters/nicoru`
+4. 一式を作る: `node scripts/package.mjs work-nicoru --recipe ouendan --label にこる版 --presenter nicoru --out work-nicoru/納品`
+
+- 手順2・3は Python 3 と Pillow（`pip install pillow`）が必要です
+- 手順3は Gemini API（gemini-3.1-flash-image）を使います。スキルフォルダに `.env` を作り `GEMINI_API_KEY=...` を書いてください（**`.env` は Git に入れないこと**。`.gitignore` 済み）
+- 手順3を飛ばすと、口は動かずに作ります
+- 内容（団体名・数字・ナレーション）を変えるときは `--prepare` でひな形だけ置き、`work/wide/shot-script.json`・`work/short/shot-script.json`・`work/youtube.template.md` を書き換えてから `--prepare` なしで流します。書き換えたカットの声だけ Edge TTS で作り直します（このとき文章が Microsoft に送られます）
+
+## Claude Code のスキルとして使う
+
+このフォルダを `~/.claude/skills/jp_short_video_maker` に置き、そこで `npm ci` してください。Claude Code に「ショート動画を作って」「○○版応援団動画を作って」と頼むと `SKILL.md` の手順で動きます。
+
+```bash
+git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.claude/skills/jp_short_video_maker
+cd ~/.claude/skills/jp_short_video_maker && npm ci
+```
+
+## フォルダの中身
+
+| 場所 | 中身 |
+|---|---|
+| `SKILL.md` | スキルの手順書（Claude Code が読む） |
+| `references/` | 台本の書き方・案内役キャラ・サムネイルの詳しい資料 |
+| `scripts/` | 台本チェック・音声・書き出し・サムネ・一括作成（`package.mjs`）など |
+| `remotion/` | 動画の見た目（Remotion のコンポーネント）と同梱フォント |
+| `templates/recipes/ouendan/` | 応援団動画のひな形（台本・投稿文・録音済みの音） |
+| `assets/presenters/suit-woman/` | 案内役キャラの立ち絵（5ポーズ＋口を閉じた版） |
+| `examples/ouendan/` | 完成品 |
+
+## 権利・ライセンスについて
+
+- **キャラクター画像（`assets/presenters/`）と作例の動画・画像（`examples/`）の権利は作者に帰属します。** 無断での転用・再配布はしないでください
+- 動画の内容は「一般社団法人 日本DX地域創生応援団」の入会ページ（https://digital-supporter.net/join/ 、2026年12月12日確認）をもとにしています
+- 同梱フォント `remotion/fonts/NotoSansJP-VF.ttf` は SIL Open Font License 1.1 です（`remotion/fonts/OFL.txt`）
+- **Remotion** は独自のライセンスです。個人・3人以下の会社・非営利団体などは無料、それ以外の会社は有料の会社ライセンスが必要です。使う前に https://www.remotion.dev/license を確認してください
+- ナレーションは Microsoft Edge の音声合成（ja-JP-NanamiNeural）で作ったものです

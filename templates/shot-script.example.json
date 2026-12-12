@@ -1,0 +1,48 @@
+{
+  "title": "生成AIで仕事が速くなる3つのコツ",
+  "series": "1分でわかるAI活用",
+  "theme": "navy",
+  "voice": {"provider": "edge", "name": "ja-JP-NanamiNeural", "rate": "+12%"},
+  "yomi": {"生成AI": "せいせいエーアイ", "AI": "エーアイ"},
+  "bgm": null,
+  "shots": [
+    {
+      "id": "s1",
+      "type": "title",
+      "narration": "生成AI、なんとなく使っていませんか？",
+      "visual": {"kicker": "知らないと損", "heading": "生成AIで仕事が速くなる3つのコツ", "sub": "今日から使える"}
+    },
+    {
+      "id": "s2",
+      "type": "number",
+      "narration": "ある調査では、文章作成の時間がおよそ4割短くなったと報告されています。",
+      "visual": {"heading": "文章作成の時間", "value": "40", "unit": "%", "prefix": "約", "label": "短縮", "note": "出典：sources[0]（架空の例）"},
+      "sourceIds": [0]
+    },
+    {
+      "id": "s3",
+      "type": "steps",
+      "narration": "コツは3つ。目的を書く、例を見せる、最後に人が確かめる。これだけです。",
+      "visual": {"heading": "3つのコツ", "items": ["目的を書く", "例を見せる", "人が確かめる"]}
+    },
+    {
+      "id": "s4",
+      "type": "compare",
+      "narration": "あいまいな指示だと平凡な答え。目的と例を添えると、使える答えが返ってきます。",
+      "visual": {"heading": "指示の違い", "left": {"label": "あいまい", "items": ["いい感じに", "まとめて"]}, "right": {"label": "具体的", "items": ["部長向けに", "3行で要約"]}}
+    },
+    {
+      "id": "s5",
+      "type": "ending",
+      "narration": "保存して、次の仕事で試してみてください。",
+      "visual": {"heading": "まずは1つ試そう", "sub": "目的・例・確認", "cta": "保存して見返す"}
+    }
+  ],
+  "sources": [
+    {"title": "（例）調査レポートの正式名称", "url": "https://example.com/report", "publisher": "発行元", "date": "2026-01-01"}
+  ],
+  "publish": {
+    "caption": "生成AIを仕事で速く使う3つのコツを1分で。",
+    "hashtags": ["生成AI", "仕事術", "効率化"]
+  }
+}
