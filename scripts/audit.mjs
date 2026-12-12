@@ -35,6 +35,12 @@ export function audit(P) {
     chars += plain(n).length;
     if (n.length > 80) warns.push(`${at}: ナレーションが長め（${n.length}字）。1カット80字以内が目安`);
     if (i === 0 && n.length > 30) warns.push(`${at}: 冒頭のつかみは30字以内が目安（${n.length}字）。最初の2秒で興味を引く`);
+    // 字幕を手で指定しているのに、ナレーションだけ書き換えた（声と字幕が食い違う）のを見つける
+    if (Array.isArray(sh.captions)) {
+      const norm = (t) => plain(String(t)).replace(/[\s、。，．,.!！?？・「」『』（）()…]/g, '');
+      const nn = norm(n);
+      for (const c of sh.captions) if (norm(c) && !nn.includes(norm(c))) errors.push(`${at}: 字幕「${c}」がナレーションに含まれていません。ナレーションを書き換えたら captions も直すか、captions を消して自動にしてください`);
+    }
     for (const c of sh.captions || splitCaptions(n)) if (plain(c).length > capMax) warns.push(`${at}: 字幕「${c}」が長い（${plain(c).length}字 / 1行は${capMax}字まで）。読点を入れるか captions で手動指定`);
     const ascii = (n.match(/[A-Za-z][A-Za-z0-9.+\-]*/g) || []).filter((w) => !yomiKeys.some((k) => k.includes(w) || w.includes(k)) && !sh.ttsText);
     if (ascii.length) warns.push(`${at}: 英字「${[...new Set(ascii)].join('、')}」の読みを yomi に登録すると読み間違いを防げます`);
