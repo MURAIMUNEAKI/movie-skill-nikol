@@ -42,6 +42,13 @@ node scripts/package.mjs work --recipe ouendan --out work/納品
 
 `npm run ouendan` でも同じことができます。
 
+- **`npm install` ではなく `npm ci`** を使ってください（`package-lock.json` どおりの版が入り、だれのPCでも同じ部品になります）
+- 横長の台本チェックで `△ BGMも効果音もありません` と出ますが、作例は声だけの作りなので問題ありません
+- `--out` を省くと、できあがりは PC の「ダウンロード」フォルダに入ります
+- 作業フォルダ（`work`）に台本がすでにあると上書きしません。最初からやり直すときは `work` を消してください
+- Windows では `C:\video` のような短いパスに clone してください（深い場所だと 260 文字制限で描画用ブラウザが起動できないことがあります）
+- 手順をくわしく画像つきで説明したサイト: https://digital-supporter.net/mirai-ai/movie-maker/
+
 ## 声をそろえる（だれが作っても同じ声）
 
 ナレーションは **Microsoft Edge の音声合成「ja-JP-NanamiNeural」（女性）** に統一しています。

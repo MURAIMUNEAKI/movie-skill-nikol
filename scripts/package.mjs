@@ -67,7 +67,9 @@ if (flags.prepare) {
 
 // 2) 書き出し
 const node = (script, ...a) => {
-  const r = spawnSync(process.execPath, [path.join(SKILL_DIR, 'scripts', script), ...a], {stdio: 'inherit'});
+  let r = spawnSync(process.execPath, [path.join(SKILL_DIR, 'scripts', script), ...a], {stdio: 'inherit'});
+  // 描画用ブラウザの起動待ちで止まるなど一時的な失敗に備え、1回だけ自動でやり直す（声は再利用されるので速い）
+  if (r.status !== 0) { console.log(`\n△ ${script} が止まったので、もう一度だけ試します`); r = spawnSync(process.execPath, [path.join(SKILL_DIR, 'scripts', script), ...a], {stdio: 'inherit'}); }
   if (r.status !== 0) die(`${script} ${a.join(' ')} が止まりました（終了コード ${r.status}）`);
 };
 const draft = flags.draft ? ['--draft'] : [];

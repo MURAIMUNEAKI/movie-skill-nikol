@@ -18,8 +18,8 @@ if (a['visual-from']) {
 const props = {...tl, hideCaptions: true, hideProgress: true};
 const {selectComposition, renderStill} = await import('@remotion/renderer');
 const serveUrl = await getBundle(P);
-const comp = await selectComposition({serveUrl, id: 'ShortVideo', inputProps: props});
+const comp = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'ShortVideo', inputProps: props});
 const at = Number(a.at ?? 0.9);
 const out = path.resolve(P.job, a.out || 'out/still.png');
-await renderStill({serveUrl, composition: comp, inputProps: props, frame: sh.from + Math.round((sh.durationInFrames - 1) * at), output: out});
+await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: comp, inputProps: props, frame: sh.from + Math.round((sh.durationInFrames - 1) * at), output: out});
 console.log('  → ' + out);

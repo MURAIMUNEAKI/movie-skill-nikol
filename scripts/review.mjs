@@ -10,7 +10,7 @@ export async function review(P, flags = {}) {
   const tl = readJson(P.timeline);
   const {selectComposition, renderStill} = await import('@remotion/renderer');
   const serveUrl = await getBundle(P);
-  const comp = await selectComposition({serveUrl, id: 'ShortVideo', inputProps: tl});
+  const comp = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'ShortVideo', inputProps: tl});
   // 横画面（wide）は YouTube 通常動画向け: 1920×1080・長さ15秒〜15分・字幕は1行24字まで
   const wide = tl.format === 'wide';
   const [FW, FH] = wide ? [1920, 1080] : [1080, 1920];
@@ -25,13 +25,13 @@ export async function review(P, flags = {}) {
     const frame = s.from + Math.floor(s.durationInFrames * 0.85);
     frames.push(frame);
     const file = path.join(P.review, `${String(i + 1).padStart(2, '0')}-${s.id}.png`);
-    await renderStill({serveUrl, composition: comp, inputProps: tl, frame, output: file, scale: 0.5});
+    await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: comp, inputProps: tl, frame, output: file, scale: 0.5});
     stills.push(file);
   }
   // 一覧画像（同梱FFmpegに tile フィルターが無いため Remotion で描く）
   const sheetProps = {tl, frames, cols: wide ? 4 : 5};
-  const sheet = await selectComposition({serveUrl, id: 'ContactSheet', inputProps: sheetProps});
-  await renderStill({serveUrl, composition: sheet, inputProps: sheetProps, frame: 0, output: path.join(P.review, 'contact.png')});
+  const sheet = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'ContactSheet', inputProps: sheetProps});
+  await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: sheet, inputProps: sheetProps, frame: 0, output: path.join(P.review, 'contact.png')});
 
   const video = path.resolve(P.job, flags.video || 'out/video.mp4');
   const checks = [];

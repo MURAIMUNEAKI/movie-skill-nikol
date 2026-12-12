@@ -18,20 +18,20 @@ export async function makeThumbnail(P) {
   const outs = [];
   for (const [i, thumb] of (list || []).entries()) {
     const props = {theme: s.theme || 'navy', series: s.series || '', thumb};
-    const comp = await selectComposition({serveUrl, id: 'Thumbnail', inputProps: props});
+    const comp = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'Thumbnail', inputProps: props});
     const tag = list.length > 1 ? '-' + String.fromCharCode(97 + i) : '';
     const out = path.join(P.out, `thumbnail${tag}.png`);
-    await renderStill({serveUrl, composition: comp, inputProps: props, frame: 0, output: out});
-    await renderStill({serveUrl, composition: comp, inputProps: props, frame: 0, output: path.join(P.review, `thumb-small${tag}.png`), scale: 0.25});
+    await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: comp, inputProps: props, frame: 0, output: out});
+    await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: comp, inputProps: props, frame: 0, output: path.join(P.review, `thumb-small${tag}.png`), scale: 0.25});
     outs.push(out);
   }
   // ショート用の縦型サムネ（1080×1920）→ out/thumbnail-shorts.png と review/thumb-small-shorts.png
   if (s.shortsThumbnail) {
     const props = {thumb: s.shortsThumbnail};
-    const comp = await selectComposition({serveUrl, id: 'ThumbnailVertical', inputProps: props});
+    const comp = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'ThumbnailVertical', inputProps: props});
     const out = path.join(P.out, 'thumbnail-shorts.png');
-    await renderStill({serveUrl, composition: comp, inputProps: props, frame: 0, output: out});
-    await renderStill({serveUrl, composition: comp, inputProps: props, frame: 0, output: path.join(P.review, 'thumb-small-shorts.png'), scale: 0.2});
+    await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: comp, inputProps: props, frame: 0, output: out});
+    await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: comp, inputProps: props, frame: 0, output: path.join(P.review, 'thumb-small-shorts.png'), scale: 0.2});
     outs.push(out);
   }
   return outs;

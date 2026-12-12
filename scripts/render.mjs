@@ -121,11 +121,11 @@ export async function renderVideo(P, flags = {}) {
   console.log(`  長さ ${tl.seconds} 秒 / ${tl.shots.length} カット`);
   const {selectComposition, renderMedia, renderStill} = await import('@remotion/renderer');
   const serveUrl = await getBundle(P);
-  const comp = await selectComposition({serveUrl, id: 'ShortVideo', inputProps: tl});
+  const comp = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'ShortVideo', inputProps: tl});
   fs.mkdirSync(P.out, {recursive: true});
   const out = path.join(P.out, flags.draft ? 'draft.mp4' : 'video.mp4');
   let last = -1;
-  await renderMedia({
+  await renderMedia({timeoutInMilliseconds: 120000,
     serveUrl, composition: comp, inputProps: tl, codec: 'h264', outputLocation: out,
     scale: flags.draft ? 0.5 : 1, crf: flags.draft ? 28 : 18, audioBitrate: '192k',
     onProgress: ({progress}) => {
@@ -139,8 +139,8 @@ export async function renderVideo(P, flags = {}) {
     const coverShot = tl.shots.find((x) => s.shots.find((y) => y.id === x.id)?.cover) || tl.shots[0];
     // renderStill は selectComposition 時の props を使うので、表紙用（字幕なし）に選び直す
     const coverProps = {...tl, hideCaptions: true};
-    const coverComp = await selectComposition({serveUrl, id: 'ShortVideo', inputProps: coverProps});
-    await renderStill({serveUrl, composition: coverComp, inputProps: coverProps, frame: coverShot.from + Math.min(40, coverShot.durationInFrames - 1), output: path.join(P.out, 'cover.png')});
+    const coverComp = await selectComposition({serveUrl, timeoutInMilliseconds: 120000, id: 'ShortVideo', inputProps: coverProps});
+    await renderStill({serveUrl, timeoutInMilliseconds: 120000, composition: coverComp, inputProps: coverProps, frame: coverShot.from + Math.min(40, coverShot.durationInFrames - 1), output: path.join(P.out, 'cover.png')});
     console.log(`  → ${path.join(P.out, 'cover.png')}`);
   }
   return {out, tl};
