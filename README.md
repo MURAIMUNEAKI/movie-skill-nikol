@@ -17,6 +17,23 @@
 | 横サムネ／縦サムネ／ショート表紙 | `examples/ouendan/*.png` |
 | YouTube投稿文・ショート投稿文・字幕 | `examples/ouendan/*.md`, `*.srt` |
 
+## いちばん簡単な使い方：AI にプロンプトを貼る
+
+ターミナルでコマンドを打たなくても、**Claude Code や Codex にプロンプトを貼るだけ**で作れます。AI が clone・準備・書き出し・確認まで実行します。
+
+1. 空のフォルダ（例: `C:\video`）で Claude Code か Codex を開く
+2. [prompts/](prompts/) のプロンプト（またはサイトのコピーボタン）をそのまま貼る
+3. AI に聞かれたら答える（インストールやネットの利用の許可など）
+
+| プロンプト | 内容 |
+|---|---|
+| [same.md](prompts/same.md) | 作例とまったく同じ一式を作る |
+| [own.md](prompts/own.md) | 自分の内容で動画を作る |
+| [chara.md](prompts/chara.md) | 案内役キャラを自分のキャラに替える |
+| [skill.md](prompts/skill.md) | Claude Code のスキルとして入れる |
+
+AI への決まり（声を変えない・投稿しない・APIキーを表示しない など）は [AGENTS.md](AGENTS.md) に書いてあり、Codex は自動で読みます（Claude Code は CLAUDE.md 経由で読みます）。
+
 ## 必要なもの
 
 - **Node.js 20 以上**（Node 22 で確認）
