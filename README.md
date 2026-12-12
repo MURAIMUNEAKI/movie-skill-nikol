@@ -30,7 +30,8 @@
 | [same.md](prompts/same.md) | 作例とまったく同じ一式を作る |
 | [own.md](prompts/own.md) | 自分の内容で動画を作る |
 | [chara.md](prompts/chara.md) | 案内役キャラを自分のキャラに替える |
-| [skill.md](prompts/skill.md) | Claude Code のスキルとして入れる |
+| [skill.md](prompts/skill.md) | Claude Code・Codex のスキルとして入れる |
+| [setup.md](prompts/setup.md) | Node.js・Git を AI に入れてもらう（準備だけ） |
 
 確認：空のフォルダで Codex に same.md のプロンプトを貼っただけで、約13分で13ファイルができ、コマンドで作ったものとバイト単位で同じ動画・サムネイルになりました（2026年12月13日）。
 
@@ -91,13 +92,20 @@ node scripts/package.mjs work --recipe ouendan --out work/納品
 - 手順3を飛ばすと、口は動かずに作ります
 - 内容（団体名・数字・ナレーション）を変えるときは `--prepare` でひな形だけ置き、`work/wide/shot-script.json`・`work/short/shot-script.json`・`work/youtube.template.md` を書き換えてから `--prepare` なしで流します。書き換えたカットの声だけ Edge TTS で作り直します（このとき文章が Microsoft に送られます）
 
-## Claude Code のスキルとして使う
+## Claude Code・Codex のスキルとして使う
 
-このフォルダを `~/.claude/skills/jp_short_video_maker` に置き、そこで `npm ci` してください。Claude Code に「ショート動画を作って」「○○版応援団動画を作って」と頼むと `SKILL.md` の手順で動きます。
+このフォルダを `~/.claude/skills/jp-short-video-maker` に置き、そこで `npm ci` してください。Claude Code に「ショート動画を作って」「○○版応援団動画を作って」と頼むと `SKILL.md` の手順で動きます。
 
 ```bash
-git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.claude/skills/jp_short_video_maker
-cd ~/.claude/skills/jp_short_video_maker && npm ci
+git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.claude/skills/jp-short-video-maker
+cd ~/.claude/skills/jp-short-video-maker && npm ci
+```
+
+Codex では置き場所が `~/.agents/skills/jp-short-video-maker` になります（中身は同じ）。どちらも [prompts/skill.md](prompts/skill.md) のプロンプトを貼れば、AI が入れてくれます。
+
+```bash
+git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.agents/skills/jp-short-video-maker
+cd ~/.agents/skills/jp-short-video-maker && npm ci
 ```
 
 ## フォルダの中身

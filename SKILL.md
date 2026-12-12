@@ -1,13 +1,13 @@
 ---
-name: jp_short_video_maker
+name: jp-short-video-maker
 description: 日本語の解説・案内動画を Remotion で作るスキル。縦ショート（1080×1920・TikTok/リール/YouTubeショート）と横長（1920×1080・YouTube通常動画）の両方に対応し、「調査→台本(shot-script.json)→台本チェック→ナレーション音声(Edge TTS/Windows音声)→書き出し→一覧画像で目視→納品(動画・表紙・サムネ・字幕SRT・投稿文・出典)」を段階ゲートで進める。9種のカット・6配色・派手モード(dopa)・動くSVGイラスト・右下で動く案内役キャラ（口パク）・効果音とBGMの合成・横/縦サムネイル。さらに「○○版応援団動画」のようにレシピ名で頼まれたら、ひな形（templates/recipes/）から横長＋ショート＋サムネ3種＋投稿文の一式を1コマンド（package.mjs）で作り直せる。「ショート動画を作って」「この記事/サイトを動画に」「YouTube用に動画化」「○○版応援団動画を作って」と頼まれたときに使う。
 ---
 
-# 日本語ショート動画メーカー（jp_short_video_maker）
+# 日本語ショート動画メーカー（jp-short-video-maker）
 
 テーマ・記事・URL から、**根拠のある解説動画**を作る。調べる・書く・目で確かめるのは Claude、数値計算・音声・書き出しはスクリプト。
 
-- スキルの場所: `~/.claude/skills/jp_short_video_maker`（以下 `$S`）。GitHub から入れる手順は README.md
+- スキルの場所: Claude Code は `~/.claude/skills/jp-short-video-maker`、Codex は `~/.agents/skills/jp-short-video-maker`、clone したフォルダを直接使うときはそのフォルダ（以下 `$S`）。GitHub から入れる手順は README.md
 - 動作確認済み: Windows 11 / Node 22 / Remotion 4.0.549 / Edge TTS（ja-JP-NanamiNeural）
 - 詳しい資料: [台本の書き方](references/storyboard-guide.md)／[案内役キャラと口パク](references/presenter.md)／[サムネイル](references/thumbnails.md)／[考え方の出どころ](references/inspirations.md)
 
