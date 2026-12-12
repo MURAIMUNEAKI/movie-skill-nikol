@@ -58,11 +58,18 @@ async function gemini(text, voice, tmpDir) {
   return wav;
 }
 
+// 標準の声。だれが作っても同じ声になるよう、ここから外れたら知らせる
+export const HOUSE_VOICE = {provider: 'edge', name: 'ja-JP-NanamiNeural'};
+
 export async function makeVoices(P, flags = {}) {
   loadEnv(P.job);
   const s = readJson(P.script);
   const v = s.voice || {};
   const provider = flags.provider || v.provider || 'edge';
+  const name = provider === 'edge' ? (v.name || HOUSE_VOICE.name) : v.name;
+  if (provider !== HOUSE_VOICE.provider || name !== HOUSE_VOICE.name) {
+    console.log(`  △ 標準の声（Edge TTS の ${HOUSE_VOICE.name}）と違う声で作ります: ${provider}${name ? ' / ' + name : ''}\n    作例や他の人の動画と声がそろいません。そろえたいときは台本の voice を {"provider":"edge","name":"${HOUSE_VOICE.name}"} にしてください`);
+  }
   fs.mkdirSync(P.audio, {recursive: true});
   const manPath = path.join(P.audio, 'manifest.json');
   const man = fs.existsSync(manPath) ? readJson(manPath) : {};
@@ -78,12 +85,18 @@ export async function makeVoices(P, flags = {}) {
     const tmp = fs.mkdtempSync(path.join(tmpRoot, sh.id + '-'));
     let src;
     try {
-      if (provider === 'edge') src = await edge(text, v.name, v.rate, tmp);
+      if (provider === 'edge') {
+        // 通信の一時的な失敗で別の声に逃げないよう、同じ声のまま3回まで試す
+        for (let i = 1; ; i++) {
+          try { src = await edge(text, v.name, v.rate, tmp); break; }
+          catch (e) { if (i >= 3) throw e; console.log(`  ${sh.id}: 失敗したので再試行します（${i}/3）`); await new Promise((r) => setTimeout(r, 3000 * i)); }
+        }
+      }
       else if (provider === 'sapi') src = sapi(text, v.rate, tmp);
       else if (provider === 'gemini') src = await gemini(text, v.name, tmp);
       else die(`provider「${provider}」は使えません（edge / sapi / gemini）`);
     } catch (e) {
-      die(`${sh.id} の音声合成に失敗しました（${provider}）: ${e.message}\n  オフラインなら --provider sapi を試してください`);
+      die(`${sh.id} の音声合成に失敗しました（${provider}）: ${e.message}\n  インターネットにつながっているか確かめて、もう一度実行してください（できた分は再利用されます）。\n  --provider sapi でも作れますが、Windows 標準の別の声（Haruka）になり、作例と声がそろいません`);
     }
     // 前後の無音を詰めて、音量を -16 LUFS にそろえる（同梱FFmpegにある atrim + loudnorm だけを使う）
     const b = speechBounds(src, probe(src).duration);
