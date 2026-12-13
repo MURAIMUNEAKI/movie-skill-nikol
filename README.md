@@ -92,20 +92,22 @@ node scripts/package.mjs work --recipe ouendan --out work/納品
 - 手順3を飛ばすと、口は動かずに作ります
 - 内容（団体名・数字・ナレーション）を変えるときは `--prepare` でひな形だけ置き、`work/wide/shot-script.json`・`work/short/shot-script.json`・`work/youtube.template.md` を書き換えてから `--prepare` なしで流します。書き換えたカットの声だけ Edge TTS で作り直します（このとき文章が Microsoft に送られます）
 
-## Claude Code・Codex のスキルとして使う
+## スキル「kaisetsu-douga-maker」（解説動画メーカー）として使う
 
-このフォルダを `~/.claude/skills/jp-short-video-maker` に置き、そこで `npm ci` してください。Claude Code に「ショート動画を作って」「○○版応援団動画を作って」と頼むと `SKILL.md` の手順で動きます。
+スキルの名前は `kaisetsu-douga-maker`（解説動画メーカー）です。入れた後は、Claude Code なら `/kaisetsu-douga-maker この記事を縦ショートにして`、Codex なら `$kaisetsu-douga-maker この記事を縦ショートにして` のように、スキル名で呼んで頼みます（以前の名前 jp-short-video-maker で入れていても中身は同じです）。
+
+このフォルダを `~/.claude/skills/kaisetsu-douga-maker` に置き、そこで `npm ci` してください。Claude Code に「ショート動画を作って」「○○版応援団動画を作って」と頼むと `SKILL.md` の手順で動きます。
 
 ```bash
-git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.claude/skills/jp-short-video-maker
-cd ~/.claude/skills/jp-short-video-maker && npm ci
+git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.claude/skills/kaisetsu-douga-maker
+cd ~/.claude/skills/kaisetsu-douga-maker && npm ci
 ```
 
-Codex では置き場所が `~/.agents/skills/jp-short-video-maker` になります（中身は同じ）。どちらも [prompts/skill.md](prompts/skill.md) のプロンプトを貼れば、AI が入れてくれます。
+Codex では置き場所が `~/.agents/skills/kaisetsu-douga-maker` になります（中身は同じ）。どちらも [prompts/skill.md](prompts/skill.md) のプロンプトを貼れば、AI が入れてくれます。
 
 ```bash
-git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.agents/skills/jp-short-video-maker
-cd ~/.agents/skills/jp-short-video-maker && npm ci
+git clone https://github.com/MURAIMUNEAKI/movie-skill-nikol.git ~/.agents/skills/kaisetsu-douga-maker
+cd ~/.agents/skills/kaisetsu-douga-maker && npm ci
 ```
 
 ## フォルダの中身

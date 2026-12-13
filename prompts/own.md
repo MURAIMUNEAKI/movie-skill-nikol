@@ -7,9 +7,10 @@
 ## Claude Code 用（```の中をそのまま貼る）
 
 ```text
-あなたは私のPCで作業する Claude Code です。次の GitHub リポジトリの道具を使って、日本語の解説動画を作ってください。私はプログラミングに詳しくないので、コマンドはあなたが実行してください。
+あなたは私のPCで作業する Claude Code です。スキル「kaisetsu-douga-maker」（解説動画メーカー）を使って、日本語の解説動画を作ってください。私はプログラミングに詳しくないので、コマンドはあなたが実行してください。
 
-リポジトリ: https://github.com/MURAIMUNEAKI/movie-skill-nikol
+スキルの中身（GitHub）: https://github.com/MURAIMUNEAKI/movie-skill-nikol
+（スキルをまだ入れていなくても、下の手順で GitHub から取ってきて使えます）
 
 ■ 作りたい動画（私が書きます）
 - テーマ・元にする内容: 【例：https://example.com/news のお知らせを紹介したい／下に貼った文章を説明したい】
@@ -26,7 +27,7 @@
    - Git LFS は無くても進めてかまいません（作例の動画ファイルが見られないだけです）。
 2. 今いるフォルダの場所を確かめてください。パスが長い（目安 80 文字以上）・OneDrive で同期している・日本語や空白が多いときは、C:\video（Mac/Linux は ~/video）のような短い場所を作ってそこで作業するよう、私に提案してください。
 3. 今いるフォルダに https://github.com/MURAIMUNEAKI/movie-skill-nikol を clone してください。すでに movie-skill-nikol フォルダがあるときは、消さずに中で git pull して最新にしてください。
-4. clone したフォルダの AGENTS.md・README.md・SKILL.md を読み、そこに書かれた決まりに従ってください。
+4. clone したフォルダの AGENTS.md・README.md・SKILL.md（スキル「kaisetsu-douga-maker」の手順書）を読み、そこに書かれた決まりに従ってください。
 5. そのフォルダで npm ci を実行してください（npm install は部品の版が変わるので使わないでください）。PowerShell で「スクリプトの実行が無効」と出たら npm.cmd ci を使ってください。
 ■ Claude Code での進め方
 - 動画の書き出しは10〜20分かかります。node scripts/package.mjs や make.mjs のような長いコマンドは、途中で打ち切られないようバックグラウンドで実行し、終わるまで待ってから結果を確かめてください。
@@ -64,9 +65,10 @@
 ## Codex 用（```の中をそのまま貼る）
 
 ```text
-あなたは私のPCで作業する Codex です。次の GitHub リポジトリの道具を使って、日本語の解説動画を作ってください。私はプログラミングに詳しくないので、コマンドはあなたが実行してください。
+あなたは私のPCで作業する Codex です。スキル「kaisetsu-douga-maker」（解説動画メーカー）を使って、日本語の解説動画を作ってください。私はプログラミングに詳しくないので、コマンドはあなたが実行してください。
 
-リポジトリ: https://github.com/MURAIMUNEAKI/movie-skill-nikol
+スキルの中身（GitHub）: https://github.com/MURAIMUNEAKI/movie-skill-nikol
+（スキルをまだ入れていなくても、下の手順で GitHub から取ってきて使えます）
 
 ■ 作りたい動画（私が書きます）
 - テーマ・元にする内容: 【例：https://example.com/news のお知らせを紹介したい／下に貼った文章を説明したい】
@@ -83,7 +85,7 @@
    - Git LFS は無くても進めてかまいません（作例の動画ファイルが見られないだけです）。
 2. 今いるフォルダの場所を確かめてください。パスが長い（目安 80 文字以上）・OneDrive で同期している・日本語や空白が多いときは、C:\video（Mac/Linux は ~/video）のような短い場所を作ってそこで作業するよう、私に提案してください。
 3. 今いるフォルダに https://github.com/MURAIMUNEAKI/movie-skill-nikol を clone してください。すでに movie-skill-nikol フォルダがあるときは、消さずに中で git pull して最新にしてください。
-4. clone したフォルダの AGENTS.md・README.md・SKILL.md を読み、そこに書かれた決まりに従ってください。
+4. clone したフォルダの AGENTS.md・README.md・SKILL.md（スキル「kaisetsu-douga-maker」の手順書）を読み、そこに書かれた決まりに従ってください。
 5. そのフォルダで npm ci を実行してください（npm install は部品の版が変わるので使わないでください）。PowerShell で「スクリプトの実行が無効」と出たら npm.cmd ci を使ってください。
 ■ Codex での進め方
 - 動画の書き出しは10〜20分かかります。node scripts/package.mjs や make.mjs のような長いコマンドは、待ち時間の上限を30分（1800000ミリ秒）以上にして実行し、途中で打ち切られたら同じコマンドを再実行してください（できた分は再利用されます）。
