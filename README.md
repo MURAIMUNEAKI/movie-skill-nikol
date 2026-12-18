@@ -23,15 +23,21 @@
 
 ### AI へ：「スキルを取り込んで」と頼まれたときの手順
 
-このリポジトリは、そのまま1つのスキル（名前 `kaisetsu-douga-maker`・本体は直下の [SKILL.md](SKILL.md)）です。次の順で入れてください。詳しい文面は [prompts/skill.md](prompts/skill.md) にあります。
+このリポジトリは、そのまま1つのスキル（名前 `kaisetsu-douga-maker`・本体は直下の [SKILL.md](SKILL.md)）です。**この節だけで取り込めます**（[prompts/skill.md](prompts/skill.md) は同じ内容を人が貼る用にしたものです）。別の場所に clone して読む必要はありません。この README を読んだら、次の 2 で置き場所へ直接 clone してください。
 
 1. `node -v`（v20 以上）・`git --version` を確かめる。足りなければ入れ方を説明し、ユーザーの了承を得てから入れる（Windows は `winget install --id OpenJS.NodeJS.LTS -e` と `winget install --id Git.Git -e`。詳しくは [prompts/setup.md](prompts/setup.md)）
 2. 置き場所に clone する。すでにあれば消さずに `git pull`
    - Claude Code: `~/.claude/skills/kaisetsu-douga-maker`（Windows は `%USERPROFILE%\.claude\skills\kaisetsu-douga-maker`）
    - Codex: `~/.agents/skills/kaisetsu-douga-maker`
+   - 作例の動画（`examples/` の mp4・約96MB）はスキルの動作に不要です。Git LFS が入っている PC では、取らずに clone すると速く終わります: Git Bash / macOS は `GIT_LFS_SKIP_SMUDGE=1 git clone …`、PowerShell は `$env:GIT_LFS_SKIP_SMUDGE=1; git clone …`
 3. そのフォルダで `npm ci`（`npm install` は使わない。PowerShell で「スクリプトの実行が無効」と出たら `npm.cmd ci`）。Remotion 4.0.549・React・音声合成（msedge-tts）がここで入る。FFmpeg と Chrome Headless Shell は Remotion が用意するので別に入れない
-4. `SKILL.md` の先頭に `name: kaisetsu-douga-maker` と `description` があることを確かめる
-5. ユーザーに「新しいセッションから使えます」と伝え、上の頼み方の例を示す
+   - 「○ vulnerabilities」の警告が出ても、そのままでかまいません。**`npm audit fix` は実行しない**（固定した版が変わり、作例と同じ動画にならなくなります）
+4. `SKILL.md` の先頭に `name: kaisetsu-douga-maker` と `description` があることを確かめる（例: `head -3 SKILL.md`）。あわせて `node -e "console.log(require('remotion/package.json').version)"` が `4.0.549` を返すことを確かめる
+5. **古い版が残っていないか確かめる。** 同じスキルを以前に別の名前で入れていると、同じ頼み方に2つのスキルが反応します。`~/.claude/skills/` と `~/.agents/skills/` の各フォルダの `SKILL.md` を見て、description に「Remotion」と「解説」「ショート動画」を含むもの（例: `jp-short-video-maker`・`jp_short_video_maker`）があれば、場所をユーザーに伝える。**消すかどうかはユーザーが決める**（勝手に消さない）
+6. ユーザーに次の3点を伝える
+   - 新しいセッションを始めると使えること（Claude Code はスキルを次のセッションから読みます）
+   - 頼み方の例を3つ（上の「頼み方の例」か、`/kaisetsu-douga-maker この記事を縦ショート動画にして` のようなスキル名つき）
+   - 最初の書き出しのときだけ、描画用ブラウザ（約130MB）を自動で取ってくるのでインターネットが必要なこと
 
 守ること: 投稿はしない／APIキーや `.env` を表示しない／インストールなど PC の設定を変える前に了承を得る（[AGENTS.md](AGENTS.md)）。
 
@@ -71,6 +77,8 @@ Remotion の書き方そのもの（新しいカットやアニメーション�
 | [setup.md](prompts/setup.md) | Node.js・Git を AI に入れてもらう（準備だけ） |
 
 確認：空のフォルダで Codex に same.md のプロンプトを貼っただけで、約13分で13ファイルができ、コマンドで作ったものとバイト単位で同じ動画・サムネイルになりました（2026年12月13日）。
+
+確認：2026年12月18日に、Claude Code に冒頭の「取り込んで」の1文だけを渡して新しい場所へ取り込み、そのフォルダで応援団動画の一式を作りました（約26分）。台本・字幕・投稿文は作例と同じ内容、動画は長さ（93.61秒／37.01秒）と音量が同じで、見た目も作例と区別がつきません（PSNR 約38dB）。動画ファイルのバイト列は、描画用ブラウザの版や圧縮のわずかな差で一致しないことがあります。
 
 AI への決まり（声を変えない・投稿しない・APIキーを表示しない など）は [AGENTS.md](AGENTS.md) に書いてあり、Codex は自動で読みます（Claude Code は CLAUDE.md 経由で読みます）。
 

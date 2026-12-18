@@ -13,9 +13,9 @@
 
 1. node -v（v20 以上が必要）と git --version を実行して結果を教えてください。足りなければ入れ方を示し、了承を得てから入れてください。
 2. ホームフォルダの .claude/skills/kaisetsu-douga-maker（Windows: %USERPROFILE%\.claude\skills\kaisetsu-douga-maker ／ Mac・Linux: ~/.claude/skills/kaisetsu-douga-maker） に clone してください。すでにあるときは、消さずに中で git pull してください。
-3. そのフォルダで npm ci を実行してください（npm install は使わないでください）。PowerShell で「スクリプトの実行が無効」と出たら npm.cmd ci を使ってください。
+3. そのフォルダで npm ci を実行してください（npm install は使わないでください。「vulnerabilities」の警告が出ても npm audit fix はしないでください）。PowerShell で「スクリプトの実行が無効」と出たら npm.cmd ci を使ってください。
 4. SKILL.md の先頭（name: kaisetsu-douga-maker と description）が読めることを確かめてください。
-   以前に別の名前（jp-short-video-maker など）で入れた同じスキルがあれば、場所を教えてください。消すかどうかは私が決めます（勝手に消さないでください）。
+   以前に別の名前（jp-short-video-maker・jp_short_video_maker など。skills フォルダの各 SKILL.md の description に「Remotion」と「解説」を含むもの）で入れた同じスキルがあれば、場所を教えてください。消すかどうかは私が決めます（勝手に消さないでください）。
 5. Claude Code は新しいスキルを次のセッションから読みます。入れ終わったら、私に「新しいセッションを始めると使えます」と伝えてください。
 6. 入れ終わったら、次から私がどう頼めばよいか、スキル名を使った頼み方の例を3つ教えてください（例：「/kaisetsu-douga-maker この記事を縦ショート動画にして」）。
 
@@ -37,9 +37,9 @@
 1. node -v（v20 以上が必要）と git --version を実行して結果を教えてください。足りなければ入れ方を示し、了承を得てから入れてください。
 2. ホームフォルダの .agents/skills/kaisetsu-douga-maker（Windows: %USERPROFILE%\.agents\skills\kaisetsu-douga-maker ／ Mac・Linux: ~/.agents/skills/kaisetsu-douga-maker） に clone してください。すでにあるときは、消さずに中で git pull してください。
    この場所は作業フォルダの外なので、サンドボックスで書き込めないときは私に許可を求めてください。
-3. そのフォルダで npm ci を実行してください（npm install は使わないでください）。PowerShell で「スクリプトの実行が無効」と出たら npm.cmd ci を使ってください。
+3. そのフォルダで npm ci を実行してください（npm install は使わないでください。「vulnerabilities」の警告が出ても npm audit fix はしないでください）。PowerShell で「スクリプトの実行が無効」と出たら npm.cmd ci を使ってください。
 4. SKILL.md の先頭（name: kaisetsu-douga-maker と description）が読めることを確かめてください。
-   以前に別の名前（jp-short-video-maker など）で入れた同じスキルがあれば、場所を教えてください。消すかどうかは私が決めます（勝手に消さないでください）。
+   以前に別の名前（jp-short-video-maker・jp_short_video_maker など。skills フォルダの各 SKILL.md の description に「Remotion」と「解説」を含むもの）で入れた同じスキルがあれば、場所を教えてください。消すかどうかは私が決めます（勝手に消さないでください）。
 5. Codex は新しいスキルをふつうは自動で見つけます。入れ終わったら、/skills（または $ を入力）でスキル一覧に kaisetsu-douga-maker が出るか確かめる方法を私に教えてください。出ないときは Codex を開き直すよう伝えてください。
 6. 入れ終わったら、次から私がどう頼めばよいか、スキル名を使った頼み方の例を3つ教えてください（例：「$kaisetsu-douga-maker この記事を縦ショート動画にして」）。
 
