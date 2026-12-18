@@ -203,18 +203,10 @@
     }
   ],
   "thumbnail": {
-    "layout": "illust",
-    "badge": "会員募集中",
-    "heading": "あなたも\n入ろう！",
-    "hook": "自治体・個人は年会費無料",
-    "points": [
-      "会員専用AI",
-      "官民連携",
-      "交流イベント"
-    ],
-    "art": "team",
-    "presenter": "assets/presenter/pose4.png",
-    "colorful": true
+    "layout": "hype",
+    "tag": "自治体・個人は年会費無料",
+    "heading": "962自治体が参加\n行政DXの[チーム]に\n入ろう！",
+    "presenter": "assets/presenter/pose4.png"
   },
   "publish": {
     "caption": "日本の行政DXをリードする962自治体・104社・1万7450人のチーム「日本DX地域創生応援団」。自治体パートナー・個人会員は年会費無料、会員専用AIや交流イベント、官民マッチングなど、入会のメリットを紹介します。入会はこちら → https://digital-supporter.net/join/",
