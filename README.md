@@ -2,6 +2,43 @@
 
 日本語の解説・案内動画を [Remotion](https://www.remotion.dev/) で作る **Claude Code スキル**と、その作例「応援団動画」の一式です。
 
+## まず読む：AI に1文で取り込んでもらう
+
+**最初の1回だけ**、Claude Code や Codex などの AI に次の1文を貼って頼みます。
+
+```text
+この解説動画メーカーのgithubを見て https://github.com/MURAIMUNEAKI/movie-skill-nikol スキルを取り込んで
+```
+
+**そのあとは1行で頼むだけ**です（〇〇を作りたい内容に書き換えます）。
+
+```text
+解説動画メーカーのスキルで、〇〇の解説動画を作って
+```
+
+頼み方の例:
+- `解説動画メーカーのスキルで、この記事 https://… を縦ショート動画にして`
+- `解説動画メーカーのスキルで、マイナンバーカードの申請方法を横長の解説動画にして`
+- `解説動画メーカーのスキルで、応援団動画を作って`（作例とまったく同じ一式）
+
+### AI へ：「スキルを取り込んで」と頼まれたときの手順
+
+このリポジトリは、そのまま1つのスキル（名前 `kaisetsu-douga-maker`・本体は直下の [SKILL.md](SKILL.md)）です。次の順で入れてください。詳しい文面は [prompts/skill.md](prompts/skill.md) にあります。
+
+1. `node -v`（v20 以上）・`git --version` を確かめる。足りなければ入れ方を説明し、ユーザーの了承を得てから入れる（Windows は `winget install --id OpenJS.NodeJS.LTS -e` と `winget install --id Git.Git -e`。詳しくは [prompts/setup.md](prompts/setup.md)）
+2. 置き場所に clone する。すでにあれば消さずに `git pull`
+   - Claude Code: `~/.claude/skills/kaisetsu-douga-maker`（Windows は `%USERPROFILE%\.claude\skills\kaisetsu-douga-maker`）
+   - Codex: `~/.agents/skills/kaisetsu-douga-maker`
+3. そのフォルダで `npm ci`（`npm install` は使わない。PowerShell で「スクリプトの実行が無効」と出たら `npm.cmd ci`）。Remotion 4.0.549・React・音声合成（msedge-tts）がここで入る。FFmpeg と Chrome Headless Shell は Remotion が用意するので別に入れない
+4. `SKILL.md` の先頭に `name: kaisetsu-douga-maker` と `description` があることを確かめる
+5. ユーザーに「新しいセッションから使えます」と伝え、上の頼み方の例を示す
+
+守ること: 投稿はしない／APIキーや `.env` を表示しない／インストールなど PC の設定を変える前に了承を得る（[AGENTS.md](AGENTS.md)）。
+
+ナレーションの声は Edge TTS（ja-JP-NanamiNeural・インターネットが必要・APIキー不要）です。台本の文を Microsoft に送るので、社外秘の台本は Windows の音声（`--provider sapi`・オフライン）を使います。
+
+Remotion の書き方そのもの（新しいカットやアニメーションを足すとき）は、Remotion 公式のエージェント用スキル [remotion-dev/skills](https://github.com/remotion-dev/skills)（説明: [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)）も参考になります。このスキルを動かすだけなら入れなくてかまいません。入れるときは `npx skills add remotion-dev/skills` です（ユーザーの了承を得てから）。
+
 - 縦ショート（1080×1920）と横長（1920×1080）の両方
 - 9種のカット・6配色・派手モード（dopa）・動くSVGイラスト
 - 右下で動く**案内役キャラクター（口パクつき）**

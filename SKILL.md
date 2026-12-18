@@ -9,6 +9,7 @@ description: 解説動画メーカー（kaisetsu-douga-maker）。日本語の�
 
 - スキルの場所: Claude Code は `~/.claude/skills/kaisetsu-douga-maker`、Codex は `~/.agents/skills/kaisetsu-douga-maker`、clone したフォルダを直接使うときはそのフォルダ（以下 `$S`）。GitHub から入れる手順は README.md
 - 動作確認済み: Windows 11 / Node 22 / Remotion 4.0.549 / Edge TTS（ja-JP-NanamiNeural）
+- Remotion 公式のエージェント用スキル（任意）: 新しいカット・アニメーション・Remotion の API で迷ったら [remotion-dev/skills](https://github.com/remotion-dev/skills) の `remotion-best-practices` / `remotion-markup`（説明: https://www.remotion.dev/docs/agents/skills ）を参照する。入っていなければ、ユーザーの了承を得てから `npx skills add remotion-dev/skills`。このスキルの台本・スクリプトで作る範囲では不要
 - 詳しい資料: [台本の書き方](references/storyboard-guide.md)／[案内役キャラと口パク](references/presenter.md)／[サムネイル](references/thumbnails.md)／[考え方の出どころ](references/inspirations.md)
 
 ## 絶対ルール
