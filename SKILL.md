@@ -85,7 +85,7 @@ node $S\scripts\init.mjs <案件フォルダ> --title "題名" --theme navy
 `node $S\scripts\make.mjs <案件フォルダ> --draft` → `review/contact.png` を Read。はみ出し・単語途中の折れ・重なり・字幕と本文の重複しすぎ・画像の切れ・コントラストを見る。直したら再実行（音声は変わったカットだけ作り直す）。
 
 ### 7. 本番 → 納品
-`node $S\scripts\make.mjs <案件フォルダ>` → 数値チェックがすべて ✔、contact.png と表紙を Read、`review/final-check.json` の `visualReview` を `"ok"`・`visualNote` に一言。横長なら `thumb.mjs` でサムネも作る。`out/` の納品物と投稿前チェック（publish.md 末尾）をユーザーへ。
+`node $S\scripts\make.mjs <案件フォルダ>` → 数値チェックがすべて ✔、contact.png と表紙を Read、`review/final-check.json` の `visualReview` を `"ok"`・`visualNote` に一言。横長なら `thumb.mjs` でサムネも作る（**型はユーザーの指定がなければ `"layout": "hype"`**：黄色タグ＋白い極太3行＋`[ ]` の語を黄色特大＋赤い筆線＋右に案内役。書き方は [thumbnails.md](references/thumbnails.md)）。`out/` の納品物と投稿前チェック（publish.md 末尾）をユーザーへ。
 
 ## スクリプト一覧（`$S\scripts\`）
 | コマンド | 役割 |

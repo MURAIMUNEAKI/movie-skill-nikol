@@ -11,6 +11,7 @@ export const Thumbnail = ({theme = 'navy', series = '', thumb = {}}) => {
   if (thumb.layout === 'series') return <ThumbnailSeries thumb={thumb} />;
   if (thumb.layout === 'pro') return <ThumbnailPro thumb={thumb} />;
   if (thumb.layout === 'illust') return <ThumbnailIllust series={series} thumb={thumb} />;
+  if (thumb.layout === 'hype') return <ThumbnailHype thumb={thumb} />;
   const t = THEMES[theme] || THEMES.navy;
   const points = (thumb.points || []).slice(0, 3);
   const headW = 760;
@@ -456,6 +457,75 @@ export const ThumbnailIllust = ({series = '', thumb = {}}) => {
           ))}
         </div>
       ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// 煽り型（YouTuber風）: 濃い青→紫→マゼンタの背景に集中線と回路線／左上に黄色タグ／白い極太の見出し（[ ] で囲んだ語は黄色で特大）／
+// 最後の行の下に赤い筆の線／右に案内役を大きく（バストアップ）。
+//   "thumbnail": {"layout": "hype", "tag": "公共ベンダー向け", "heading": "デジタル庁基準の\nAI駆動開発\n指示は[1行!?]",
+//                 "presenter": "assets/presenter/pose2.png"}
+//   人物の位置は presenterHeight（既定1500）・presenterRight（既定-150）・presenterTop（既定20）で調整。高画質の人物画像があれば presenter に指定する
+export const ThumbnailHype = ({thumb = {}}) => {
+  const W = thumb.presenter ? 840 : 1180;
+  const BIG = 1.4; // [ ] の語の倍率
+  const lines = String(thumb.heading || '').split('\n').slice(0, 4);
+  const emsBig = (l) => segs(l).reduce((a, p) => a + ems(p.t) * (p.hl ? BIG : 1), 0);
+  const maxSize = lines.length >= 3 ? 150 : 180;
+  const sizes = lines.map((l) => Math.min(maxSize, Math.floor((W - 20) / Math.max(1, emsBig(l)))));
+  const tagSize = Math.min(44, Math.floor(560 / Math.max(1, ems(thumb.tag))));
+  const white = `${Outline('#0a0d3a', 10)}, 0 12px 22px rgba(0,0,0,0.55)`;
+  const yellow = `${Outline('#111111', 12)}, ${Outline('#ffffff', 17)}, 0 14px 26px rgba(0,0,0,0.55)`;
+  const ph = thumb.presenterHeight || 1500;
+  return (
+    <AbsoluteFill style={{fontFamily: FONT, overflow: 'hidden', background: 'linear-gradient(118deg, #070b3e 0%, #14168a 38%, #4b16c4 66%, #b11fd8 88%, #e23fe0 100%)'}}>
+      {/* 右寄りから広がる集中線 */}
+      <div style={{position: 'absolute', inset: -400, background: 'repeating-conic-gradient(from 0deg at 72% 48%, rgba(255,255,255,0.16) 0deg 1.6deg, rgba(255,255,255,0) 1.6deg 7deg)',
+        WebkitMaskImage: 'radial-gradient(circle at 72% 48%, rgba(0,0,0,0) 12%, #000 42%)', maskImage: 'radial-gradient(circle at 72% 48%, rgba(0,0,0,0) 12%, #000 42%)'}} />
+      {/* 人物の後ろの光 */}
+      <div style={{position: 'absolute', right: -120, top: -60, width: 760, height: 760, borderRadius: '50%', background: '#ff4bf0', opacity: 0.45, filter: 'blur(120px)'}} />
+      <div style={{position: 'absolute', left: -200, bottom: -260, width: 700, height: 600, borderRadius: '50%', background: '#2a7dff', opacity: 0.35, filter: 'blur(120px)'}} />
+      {/* 左下の回路線 */}
+      <svg width="1280" height="720" style={{position: 'absolute', left: 0, top: 0, opacity: 0.55}}>
+        {[[0, 600, 180, 600, 230, 650, 520, 650], [0, 640, 120, 640, 170, 690, 420, 690], [0, 560, 260, 560, 300, 520, 600, 520], [60, 720, 60, 680, 140, 680]].map((p, i) => (
+          <g key={i}>
+            <polyline points={p.join(',')} fill="none" stroke="#38c8ff" strokeWidth="3" style={{filter: 'drop-shadow(0 0 6px #38c8ff)'}} />
+            <circle cx={p[p.length - 2]} cy={p[p.length - 1]} r="7" fill="#9be8ff" />
+          </g>
+        ))}
+      </svg>
+      {/* 案内役（バストアップ） */}
+      {thumb.presenter ? (
+        <Img src={staticFile(thumb.presenter)} style={{position: 'absolute', right: thumb.presenterRight ?? -150, top: thumb.presenterTop ?? 20, height: ph, width: 'auto',
+          filter: 'drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 0 28px rgba(255,80,240,0.8))'}} />
+      ) : null}
+      {/* 左上の黄色タグ */}
+      {thumb.tag ? (
+        <div style={{position: 'absolute', left: 36, top: 26, background: '#ffe600', color: '#111', fontSize: tagSize, fontWeight: 900, padding: '6px 26px', border: '4px solid #111',
+          transform: 'rotate(-4deg) skewX(-8deg)', boxShadow: '6px 6px 0 #111', whiteSpace: 'nowrap'}}>{thumb.tag}</div>
+      ) : null}
+      {/* 見出し */}
+      <div style={{position: 'absolute', left: 34, top: thumb.tag ? 108 : 60, bottom: 40, width: W, display: 'flex', flexDirection: 'column', justifyContent: 'center', fontWeight: 900, lineHeight: 1.06, whiteSpace: 'pre', letterSpacing: -2}}>
+        {lines.map((l, i) => {
+          const last = i === lines.length - 1 && lines.length > 1;
+          return (
+            <div key={i} style={{position: 'relative', fontSize: sizes[i], color: '#fff', textShadow: white, marginTop: i ? 6 : 0}}>
+              {last ? (
+                <svg viewBox="0 0 800 70" preserveAspectRatio="none" style={{position: 'absolute', left: -10, right: -10, bottom: -sizes[i] * 0.22, width: W + 20, height: sizes[i] * 0.6, zIndex: 0}}>
+                  <path d="M6,38 C120,20 300,12 520,14 C640,15 730,20 796,26 L790,44 C700,42 610,44 500,48 C330,54 170,60 14,66 Z" fill="#e3141c" />
+                  <path d="M30,30 C220,18 470,14 760,22" stroke="#ff5a5a" strokeWidth="5" fill="none" opacity="0.7" />
+                  <path d="M60,58 C260,48 520,42 700,40" stroke="#9e0a10" strokeWidth="6" fill="none" opacity="0.6" />
+                </svg>
+              ) : null}
+              <span style={{position: 'relative', zIndex: 1}}>
+                {segs(l).map((p, j) => p.hl
+                  ? <span key={j} style={{color: '#ffe600', fontSize: '1.4em', textShadow: yellow, display: 'inline-block', transform: 'rotate(-3deg)', margin: '0 4px'}}>{p.t}</span>
+                  : <span key={j}>{p.t}</span>)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </AbsoluteFill>
   );
 };
